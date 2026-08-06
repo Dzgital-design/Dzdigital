@@ -1,0 +1,9 @@
+{
+  "name": "dz-imprimerie-payments",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend de paiement local pour DZ IMPRIMERIE",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
