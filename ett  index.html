@@ -55,6 +55,20 @@ nav a:hover{
 color:red;
 }
 
+.menu-toggle{
+display:none;
+background:red;
+color:white;
+border:none;
+border-radius:12px;
+width:45px;
+height:45px;
+font-size:24px;
+cursor:pointer;
+justify-content:center;
+align-items:center;
+}
+
 .hero{
 height:100vh;
 background:linear-gradient(rgba(0,0,0,0.8),rgba(0,0,0,0.7)),
@@ -557,17 +571,143 @@ from{opacity:0;transform:translateY(50px);}
 to{opacity:1;transform:translateY(0);}
 }
 
-@media(max-width:768px){
+@media(max-width:1024px){
 .hero h1{
-font-size:45px;
+font-size:56px;
+}
+.hero p{
+font-size:20px;
+}
+.hero-buttons{
+gap:15px;
+}
+.card-content h3,
+.ai-card h3{
+font-size:24px;
+}
+.payment-box{
+font-size:24px;
+}
+}
+
+@media(max-width:768px){
+header{
+padding:15px 4%;
+align-items:flex-start;
+}
+
+.menu-toggle{
+display:flex;
 }
 
 nav{
 display:none;
+position:absolute;
+top:100%;
+left:0;
+width:100%;
+background:rgba(0,0,0,0.98);
+flex-direction:column;
+padding:20px 5%;
+gap:12px;
+border-top:1px solid rgba(255,255,255,0.08);
+}
+
+nav.active{
+display:flex;
+}
+
+nav a{
+margin:0;
+padding:12px 0;
+border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.hero h1{
+font-size:45px;
+}
+
+.hero p{
+font-size:18px;
 }
 
 .section-title{
-font-size:38px;
+font-size:34px;
+}
+
+.section-subtitle{
+margin-bottom:40px;
+}
+
+.services,
+.calculator,
+.gallery,
+.ai-marketing,
+.community,
+.payments{
+padding:80px 5%;
+}
+
+.card-content h3,
+.ai-card h3{
+font-size:24px;
+}
+
+.payment-box{
+font-size:22px;
+}
+
+.chatbot{
+width:60px;
+height:60px;
+right:15px;
+bottom:15px;
+font-size:28px;
+}
+}
+
+@media(max-width:480px){
+.hero h1{
+font-size:34px;
+}
+
+.hero p{
+font-size:16px;
+}
+
+header{
+padding:14px 4%;
+}
+
+.logo{
+font-size:24px;
+}
+
+.hero{
+padding:20px 4%;
+}
+
+.hero-content{
+max-width:100%;
+}
+
+.section-title{
+font-size:30px;
+}
+
+.card-content h3,
+.ai-card h3{
+font-size:22px;
+}
+
+.btn{
+padding:14px 24px;
+font-size:16px;
+}
+
+.payment-option{
+font-size:18px;
+padding:18px;
 }
 }
 </style>
@@ -576,6 +716,7 @@ font-size:38px;
 
 <header>
 <div class="logo">DZ IMPRIMERIE</div>
+<button class="menu-toggle" aria-label="Ouvrir le menu" onclick="toggleMenu()">☰</button>
 
 <nav>
 <a href="#home">Accueil</a>
@@ -1024,6 +1165,20 @@ document.getElementById('commandeModal').style.display = 'flex';
 function fermerCommande(){
 document.getElementById('commandeModal').style.display = 'none';
 }
+
+function toggleMenu(){
+const nav = document.querySelector('nav');
+if(nav){
+nav.classList.toggle('active');
+}
+}
+
+window.addEventListener('resize', () => {
+const nav = document.querySelector('nav');
+if(nav && window.innerWidth > 768){
+nav.classList.remove('active');
+}
+});
 
 function calculerCommande(){
 
